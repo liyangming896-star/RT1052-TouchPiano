@@ -502,7 +502,7 @@ static void GTP_Touch_Up( int32_t id)
   pre_x[id] = -1;
   pre_y[id] = -1;
 
-  GTP_DEBUG("Touch id[%2d] release!", id);
+  //GTP_DEBUG("Touch id[%2d] release!", id);
   
 }
 

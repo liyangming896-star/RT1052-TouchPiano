@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\nor_txt_ram\Objects\YH-RT1052.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\nor_txt_ram\Objects\YH-RT1052.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5050106: Last Updated: Tue Mar 17 03:20:36 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5050106: Last Updated: Tue Mar 17 21:23:04 2026
 <BR><P>
 <H3>Maximum Stack Usage =        840 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -1194,15 +1194,12 @@ Global Symbols
 <LI><a href="#[108]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 </UL>
 <BR>[Called By]<UL><LI><a href="#[128]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Goodix_TS_Work_Func
-<LI><a href="#[12c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GTP_Touch_Up
-<LI><a href="#[129]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GTP_Touch_Down
 <LI><a href="#[121]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GTP_I2C_Write
 <LI><a href="#[120]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GTP_I2C_Test
 <LI><a href="#[11a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GTP_I2C_Read
 <LI><a href="#[119]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GTP_Get_Info
 <LI><a href="#[123]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GTP_Init_Panel
 <LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-<LI><a href="#[167]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Piano_SendMidiNote
 <LI><a href="#[133]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;I2C_Timeout_Callback
 <LI><a href="#[125]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GTP_Read_Version
 </UL>
@@ -1742,7 +1739,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[12e]"></a>Piano_KeyReleased</STRONG> (Thumb, 76 bytes, Stack size 8 bytes, piano_keyboard.o(i.Piano_KeyReleased))
-<BR><BR>[Stack]<UL><LI>Max Depth = 608<LI>Call Chain = Piano_KeyReleased &rArr; Piano_NoteOff &rArr; Piano_SendMidiNote &rArr; DbgConsole_Printf &rArr; StrFormatPrintf &rArr; ConvertFloatRadixNumToString &rArr; __hardfp_pow &rArr; sqrt
+<BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = Piano_KeyReleased &rArr; Piano_DrawWhiteKey &rArr; LCD_DrawRect &rArr; LCD_DrawLine
 </UL>
 <BR>[Calls]<UL><LI><a href="#[166]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Piano_NoteOff
 <LI><a href="#[164]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Piano_FindKeyByCoord
@@ -1753,7 +1750,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[166]"></a>Piano_NoteOff</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, piano_keyboard.o(i.Piano_NoteOff))
-<BR><BR>[Stack]<UL><LI>Max Depth = 600<LI>Call Chain = Piano_NoteOff &rArr; Piano_SendMidiNote &rArr; DbgConsole_Printf &rArr; StrFormatPrintf &rArr; ConvertFloatRadixNumToString &rArr; __hardfp_pow &rArr; sqrt
+<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = Piano_NoteOff &rArr; Piano_SendMidiNote &rArr; LPUART_WriteBlocking
 </UL>
 <BR>[Calls]<UL><LI><a href="#[167]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Piano_SendMidiNote
 </UL>
@@ -1764,11 +1761,10 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[12b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Piano_KeyPressed
 </UL>
 
-<P><STRONG><a name="[167]"></a>Piano_SendMidiNote</STRONG> (Thumb, 66 bytes, Stack size 16 bytes, piano_keyboard.o(i.Piano_SendMidiNote))
-<BR><BR>[Stack]<UL><LI>Max Depth = 600<LI>Call Chain = Piano_SendMidiNote &rArr; DbgConsole_Printf &rArr; StrFormatPrintf &rArr; ConvertFloatRadixNumToString &rArr; __hardfp_pow &rArr; sqrt
+<P><STRONG><a name="[167]"></a>Piano_SendMidiNote</STRONG> (Thumb, 44 bytes, Stack size 8 bytes, piano_keyboard.o(i.Piano_SendMidiNote))
+<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = Piano_SendMidiNote &rArr; LPUART_WriteBlocking
 </UL>
 <BR>[Calls]<UL><LI><a href="#[13b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LPUART_WriteBlocking
-<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DbgConsole_Printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[166]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Piano_NoteOff
 </UL>
@@ -2138,22 +2134,20 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[128]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Goodix_TS_Work_Func
 </UL>
 
-<P><STRONG><a name="[129]"></a>GTP_Touch_Down</STRONG> (Thumb, 104 bytes, Stack size 40 bytes, bsp_touch_gtxx.o(i.GTP_Touch_Down))
-<BR><BR>[Stack]<UL><LI>Max Depth = 624<LI>Call Chain = GTP_Touch_Down &rArr; DbgConsole_Printf &rArr; StrFormatPrintf &rArr; ConvertFloatRadixNumToString &rArr; __hardfp_pow &rArr; sqrt
+<P><STRONG><a name="[129]"></a>GTP_Touch_Down</STRONG> (Thumb, 86 bytes, Stack size 40 bytes, bsp_touch_gtxx.o(i.GTP_Touch_Down))
+<BR><BR>[Stack]<UL><LI>Max Depth = 204<LI>Call Chain = GTP_Touch_Down &rArr; Draw_Trail &rArr; LCD_DrawUniLineCircle &rArr; LCD_DrawFullCircle &rArr; LCD_DrawCircle
 </UL>
-<BR>[Calls]<UL><LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DbgConsole_Printf
-<LI><a href="#[12a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Touch_Button_Down
+<BR>[Calls]<UL><LI><a href="#[12a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Touch_Button_Down
 <LI><a href="#[12b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Piano_KeyPressed
 <LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Draw_Trail
 </UL>
 <BR>[Called By]<UL><LI><a href="#[128]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Goodix_TS_Work_Func
 </UL>
 
-<P><STRONG><a name="[12c]"></a>GTP_Touch_Up</STRONG> (Thumb, 78 bytes, Stack size 16 bytes, bsp_touch_gtxx.o(i.GTP_Touch_Up))
-<BR><BR>[Stack]<UL><LI>Max Depth = 624<LI>Call Chain = GTP_Touch_Up &rArr; Piano_KeyReleased &rArr; Piano_NoteOff &rArr; Piano_SendMidiNote &rArr; DbgConsole_Printf &rArr; StrFormatPrintf &rArr; ConvertFloatRadixNumToString &rArr; __hardfp_pow &rArr; sqrt
+<P><STRONG><a name="[12c]"></a>GTP_Touch_Up</STRONG> (Thumb, 64 bytes, Stack size 16 bytes, bsp_touch_gtxx.o(i.GTP_Touch_Up))
+<BR><BR>[Stack]<UL><LI>Max Depth = 80<LI>Call Chain = GTP_Touch_Up &rArr; Piano_KeyReleased &rArr; Piano_DrawWhiteKey &rArr; LCD_DrawRect &rArr; LCD_DrawLine
 </UL>
-<BR>[Calls]<UL><LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DbgConsole_Printf
-<LI><a href="#[12d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Touch_Button_Up
+<BR>[Calls]<UL><LI><a href="#[12d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Touch_Button_Up
 <LI><a href="#[12e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Piano_KeyReleased
 </UL>
 <BR>[Called By]<UL><LI><a href="#[128]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Goodix_TS_Work_Func
