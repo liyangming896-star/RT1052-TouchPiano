@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xxd)",
+      "Bash(awk 'NR>=84 && NR<=88' \"f:\\\\NXP RT1052\\\\MY\\\\26-chumo\\\\user\\\\main.c\")",
+      "Bash(awk 'NR==86' \"f:\\\\NXP RT1052\\\\MY\\\\26-chumo\\\\user\\\\main.c\")",
+      "Bash(awk 'NR==85' \"f:\\\\NXP RT1052\\\\MY\\\\26-chumo\\\\user\\\\main.c\")",
+      "Bash(awk 'NR==87' \"f:\\\\NXP RT1052\\\\MY\\\\26-chumo\\\\user\\\\main.c\")"
+    ]
+  }
+}
